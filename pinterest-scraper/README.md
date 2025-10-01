@@ -1,12 +1,12 @@
 # Pinterest Scraper
 
-A React-based web application for scraping Pinterest images using the Pinterest API.
+A React-based web application for scraping Pinterest images using the Pinterest API through Apify.
 
 ## Prerequisites
 
 - Node.js (v16 or higher)
 - npm or yarn package manager
-- Pinterest Developer Account
+- Apify account
 
 ## Setup Instructions
 
@@ -21,17 +21,24 @@ cd pinterest-scraper
 npm install
 ```
 
-3. Get Pinterest API Key:
-   - Visit [Pinterest Developer Portal](https://developers.pinterest.com/)
-   - Log in or create a new account
-   - Navigate to "Apps" and create a new application
-   - Once created, you'll receive an API key
-   - Copy the API key for the next step
+3. Get Apify API Token:
+   - Visit [Apify Console](https://console.apify.com/)
+   - Sign up for a new account or log in if you already have one
+   - Go to "Integrations" in your account settings (https://console.apify.com/account/integrations)
+   - Click on "API Token" section
+   - Click "Generate new token" button
+   - Give your token a name (e.g., "Pinterest Scraper")
+   - Copy the generated API token
 
-4. Create a `.env` file in the root directory:
-```bash
-VITE_PINTEREST_API_KEY=your_api_key_here
-```
+4. Set up environment variables:
+   - Copy `.env.example` to create a new `.env` file:
+     ```bash
+     cp .env.example .env
+     ```
+   - Open `.env` and replace `your_apify_api_token_here` with your actual Apify API token:
+     ```
+     VITE_APIFY_API_TOKEN=your_apify_api_token_here
+     ```
 
 5. Start the development server:
 ```bash
@@ -39,6 +46,15 @@ npm run dev
 ```
 
 The application will be available at `http://localhost:5173`
+
+## Using the Apify Integration
+
+This scraper uses Apify's [Pinterest Search Scraper](https://apify.com/easyapi/pinterest-search-scraper) actor. With your API token:
+
+- You get access to Apify's Pinterest scraping capabilities
+- The scraper handles Pinterest's rate limiting and blocking
+- Results are cached in Apify's storage
+- You can scrape up to 1000 results per month on the free plan
 
 ## Available Scripts
 
@@ -51,20 +67,21 @@ The application will be available at `http://localhost:5173`
 
 | Variable | Description |
 |----------|-------------|
-| VITE_PINTEREST_API_KEY | Your Pinterest API key from the Developer Portal |
+| VITE_APIFY_API_TOKEN | Your Apify API token from the Apify Console |
 
 ## Important Notes
 
-- Make sure to never commit your `.env` file to version control
-- The API key should be kept secure and not shared publicly
-- Rate limits may apply based on your Pinterest API plan
+- Never commit your `.env` file to version control
+- The API token should be kept secure and not shared publicly
+- Free Apify accounts have usage limits (check your plan details)
+- Consider rate limiting in your application to avoid exceeding quotas
 
 ## Tech Stack
 
 - React 19
 - Vite 7
 - ESLint for code quality
-- Pinterest API for data fetching
+- Apify API for Pinterest data scraping
 
 ## License
 
